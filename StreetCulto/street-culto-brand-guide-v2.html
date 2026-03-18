@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Culto — Brand Style Guide v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:      #080808;
+    --obsidian:   #111111;
+    --charcoal:   #1E1E1E;
+    --ash:        #2D2D2D;
+    --smoke:      #4A4A4A;
+    --fog:        #7A7A7A;
+    --bone:       #D6CFC4;
+    --cream:      #E8E0D0;
+    --gold:       #C8A96E;
+    --crimson:    #8B1A1A;
+    --blood:      #6B0F0F;
+    --white:      #FAFAF8;
+
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif:   'Playfair Display', serif;
+    --font-mono:    'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 40px 120px; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--ash); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--ash), transparent);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 72px);
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  p.lead {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--fog);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 64px 0 48px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--ash);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,26,26,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,169,110,0.07) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .hero-logo {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 14vw, 160px);
+    letter-spacing: 0.08em;
+    line-height: 0.9;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logo span { color: var(--gold); }
+
+  .hero-sub {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--fog);
+    margin-top: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 64px; right: 0;
+    text-align: right;
+    font-size: 10px;
+    color: var(--smoke);
+    letter-spacing: 0.2em;
+    line-height: 2;
+  }
+
+  /* ── LOGO SECTION ── */
+  .logo-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .logo-main {
+    grid-column: 1 / -1;
+    background: var(--obsidian);
+    border: 1px solid var(--ash);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    gap: 16px;
+  }
+
+  .logo-main img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+  }
+
+  .logo-caption {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    text-align: center;
+  }
+
+  .logo-variant {
+    background: var(--obsidian);
+    border: 1px solid var(--ash);
+    border-radius: 2px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+  }
+
+  .logo-variant-cream { background: var(--cream); }
+  .logo-variant-crimson { background: var(--crimson); }
+
+  .logo-variant img {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  /* ── ANATOMY ── */
+  .anatomy-box {
+    background: var(--obsidian);
+    border: 1px solid var(--ash);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .anatomy-img-wrap { position: relative; }
+  .anatomy-img-wrap img { width: 100%; max-width: 380px; }
+
+  .anatomy-callouts { display: flex; flex-direction: column; gap: 20px; }
+
+  .callout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .callout-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 32px;
+  }
+
+  .callout-body {}
+  .callout-title { font-size: 11px; color: var(--white); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px; }
+  .callout-desc { font-size: 11px; color: var(--fog); line-height: 1.6; }
+
+  /* ── COLORS ── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .color-card { border: 1px solid var(--ash); border-radius: 2px; overflow: hidden; }
+  .color-swatch { height: 90px; }
+  .color-info { padding: 12px; background: var(--obsidian); }
+  .color-name { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.05em; color: var(--white); margin-bottom: 3px; }
+  .color-hex { font-size: 10px; color: var(--gold); letter-spacing: 0.1em; }
+  .color-rgb { font-size: 10px; color: var(--fog); }
+  .color-use { font-size: 10px; color: var(--fog); margin-top: 5px; line-height: 1.5; }
+  .color-tag { display: inline-block; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; margin-top: 6px; }
+  .tag-p  { background: var(--gold); color: var(--black); }
+  .tag-s  { background: var(--crimson); color: var(--cream); }
+  .tag-n  { background: var(--ash); color: var(--fog); }
+
+  /* ── TYPE ── */
+  .type-card {
+    background: var(--obsidian);
+    border: 1px solid var(--ash);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+
+  .t-display { font-family: var(--font-display); font-size: 60px; letter-spacing: 0.08em; color: var(--white); line-height: 1; }
+  .t-serif   { font-family: var(--font-serif); font-size: 28px; font-style: italic; color: var(--bone); line-height: 1.3; }
+  .t-mono    { font-family: var(--font-mono); font-size: 13px; color: var(--gold); line-height: 2; }
+
+  .type-meta { font-size: 11px; color: var(--fog); line-height: 2.1; }
+  .type-meta strong { color: var(--gold); }
+
+  /* ── SPACING ── */
+  .space-row {
+    display: flex; align-items: center; gap: 32px;
+    padding: 12px; background: var(--obsidian); border: 1px solid var(--ash);
+    margin-bottom: 8px;
+  }
+  .space-bar-wrap { flex: 1; }
+  .space-bar { height: 8px; background: var(--gold); border-radius: 1px; opacity: 0.65; }
+  .space-info { width: 280px; display: flex; justify-content: space-between; font-size: 11px; color: var(--fog); }
+  .space-info span:first-child { color: var(--white); }
+
+  /* ── COMPONENTS ── */
+  .comp-row {
+    padding: 24px; background: var(--obsidian); border: 1px solid var(--ash);
+    border-radius: 2px; margin-bottom: 16px;
+  }
+  .comp-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--smoke); margin-bottom: 16px; }
+  .items-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  .btn {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; padding: 13px 26px; border-radius: 2px;
+    cursor: pointer; border: none; display: inline-block;
+  }
+  .btn-primary { background: var(--gold); color: var(--black); }
+  .btn-outline  { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .btn-ghost    { background: transparent; color: var(--cream); border: 1px solid var(--ash); }
+  .btn-danger   { background: var(--crimson); color: var(--cream); }
+
+  .badge {
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.25em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 2px; display: inline-block;
+  }
+  .badge-gold   { border: 1px solid var(--gold); color: var(--gold); }
+  .badge-red    { border: 1px solid var(--crimson); color: var(--crimson); }
+  .badge-smoke  { border: 1px solid var(--smoke); color: var(--fog); }
+  .badge-solid  { background: var(--gold); color: var(--black); }
+
+  .input-demo {
+    background: var(--charcoal); border: 1px solid var(--ash); border-radius: 2px;
+    padding: 13px 18px; font-family: var(--font-mono); font-size: 12px;
+    color: var(--cream); width: 260px; outline: none;
+  }
+  .input-demo::placeholder { color: var(--smoke); }
+
+  .card-demo { background: var(--charcoal); border: 1px solid var(--ash); border-radius: 2px; overflow: hidden; width: 190px; }
+  .card-img {
+    height: 110px;
+    background: linear-gradient(135deg, var(--blood) 0%, var(--obsidian) 60%, var(--ash) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 28px; letter-spacing: 0.1em; color: var(--gold); opacity: 0.75;
+  }
+  .card-body { padding: 14px; }
+  .card-title { font-family: var(--font-serif); font-size: 14px; color: var(--white); margin-bottom: 4px; }
+  .card-price { font-family: var(--font-mono); font-size: 11px; color: var(--gold); }
+
+  .divider-ornament {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--gold); font-size: 10px; letter-spacing: 0.3em;
+  }
+  .divider-ornament::before, .divider-ornament::after {
+    content: ''; flex: 1; height: 1px; background: var(--gold); opacity: 0.3;
+  }
+
+  /* ── IMAGERY RULES ── */
+  .imagery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .imagery-card { border: 1px solid var(--ash); border-radius: 2px; overflow: hidden; }
+  .imagery-swatch { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 36px; opacity: 0.4; }
+  .img-1 { background: linear-gradient(160deg, #0A0A0A, #1a0a0a, #2d1010); }
+  .img-2 { background: linear-gradient(160deg, #0d0d0a, #1a1a10, #2a2218); }
+  .img-3 { background: linear-gradient(160deg, #0A0A0A, #111118, #0f0f1a); }
+  .imagery-info { padding: 12px; background: var(--obsidian); }
+  .imagery-title { font-size: 11px; color: var(--white); letter-spacing: 0.1em; margin-bottom: 4px; }
+  .imagery-desc  { font-size: 10px; color: var(--fog); line-height: 1.5; }
+
+  /* ── VOICE ── */
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .voice-card { padding: 28px; border: 1px solid var(--ash); background: var(--obsidian); border-radius: 2px; }
+  .voice-title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.1em; margin-bottom: 16px; }
+  .voice-yes .voice-title { color: var(--gold); }
+  .voice-no  .voice-title { color: var(--crimson); }
+  .voice-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .voice-list li { font-size: 12px; color: var(--fog); padding-left: 16px; position: relative; line-height: 1.5; }
+  .voice-yes .voice-list li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); }
+  .voice-no  .voice-list li::before { content: '✗'; position: absolute; left: 0; color: var(--crimson); }
+  .voice-example {
+    margin-top: 16px; padding: 16px; background: var(--charcoal);
+    border-left: 2px solid var(--gold);
+    font-family: var(--font-serif); font-style: italic; font-size: 14px;
+    color: var(--bone); line-height: 1.8;
+  }
+
+  /* ── CODE ── */
+  .code-block {
+    background: var(--obsidian); border: 1px solid var(--ash); border-radius: 2px;
+    padding: 32px; overflow-x: auto;
+  }
+  .code-block pre { font-family: var(--font-mono); font-size: 11px; color: var(--bone); line-height: 2; white-space: pre; }
+  .code-block .kw  { color: var(--gold); }
+  .code-block .val { color: #c47b7b; }
+  .code-block .cmt { color: var(--smoke); }
+
+  /* ── FOOTER ── */
+  .guide-footer {
+    padding: 64px 0 32px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .guide-footer-brand { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.15em; color: var(--ash); }
+  .guide-footer-meta { font-size: 10px; color: var(--smoke); text-align: right; letter-spacing: 0.15em; line-height: 2; }
+
+  /* ── ICON SIZES ── */
+  .sizes-row { display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding: 32px; background: var(--obsidian); border: 1px solid var(--ash); }
+  .size-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .size-box {
+    background: var(--black); border: 1px solid var(--ash);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); letter-spacing: 0.1em; color: var(--cream);
+    position: relative;
+  }
+  .size-label { font-size: 9px; color: var(--smoke); letter-spacing: 0.2em; text-transform: uppercase; text-align: center; line-height: 1.6; }
+
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .do-box, .dont-box { padding: 20px; background: var(--obsidian); border: 1px solid var(--ash); }
+  .do-title   { font-size: 10px; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+  .dont-title { font-size: 10px; letter-spacing: 0.25em; color: var(--crimson); text-transform: uppercase; margin-bottom: 12px; }
+  .rule-list { list-style: none; font-size: 11px; color: var(--fog); line-height: 2.2; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-tag">Brand Style Guide · v2.0 — Con Logo Oficial</div>
+    <div class="hero-logo">STREET<br><span>CULTO</span></div>
+    <div class="hero-sub">Perfumería Urbana — Identidad Visual Completa</div>
+    <div class="hero-meta">
+      Documento para uso del equipo de desarrollo<br>
+      Confidencial · 2025
+    </div>
+  </div>
+
+  <!-- 01 ESENCIA -->
+  <section>
+    <div class="section-label">01 — Esencia de Marca</div>
+    <h2>QUIÉNES SOMOS</h2>
+    <p class="lead">Street Culto es perfumería urbana para los que viven la calle como un ritual. No vendemos fragancias — vendemos identidad. Oscura, intensa, sin disculpas.</p>
+    <br><br>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+      <div style="padding:24px;background:var(--obsidian);border:1px solid var(--ash);">
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;">MISIÓN</div>
+        <div style="font-size:12px;color:var(--fog);line-height:1.8;">Hacer accesible el lujo olfativo con una estética arraigada en la cultura urbana.</div>
+      </div>
+      <div style="padding:24px;background:var(--obsidian);border:1px solid var(--ash);">
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;">VISIÓN</div>
+        <div style="font-size:12px;color:var(--fog);line-height:1.8;">Ser la marca de perfumería de referencia para la generación que creció entre el asfalto y el arte.</div>
+      </div>
+      <div style="padding:24px;background:var(--obsidian);border:1px solid var(--ash);">
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;">VALORES</div>
+        <div style="font-size:12px;color:var(--fog);line-height:1.8;">Autenticidad · Intensidad · Exclusividad · Cultura urbana · Artesanía</div>
+      </div>
+      <div style="padding:24px;background:var(--obsidian);border:1px solid var(--ash);">
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;">AUDIENCIA</div>
+        <div style="font-size:12px;color:var(--fog);line-height:1.8;">18–38 años. Streetwear, música, arte urbano. Buscan diferenciarse, no seguir tendencias.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 LOGO OFICIAL -->
+  <section>
+    <div class="section-label">02 — Logo Oficial</div>
+    <h2>LOGOTIPO</h2>
+    <p class="lead">El logo principal integra la daga como la letra T de STREET — doble lectura, un solo símbolo. La hoja atraviesa el ojo en el triángulo invertido: intensidad, visión, underground.</p>
+    <br><br>
+
+    <!-- Logo principal -->
+    <div class="logo-showcase">
+      <div class="logo-main">
+        <img src="/mnt/user-data/uploads/Gemini_Generated_Image_o8xlkko8xlkko8xl_copy.png" alt="Street Culto Logo Principal">
+        <div class="logo-caption">Versión principal — fondo negro · Uso preferido</div>
+      </div>
+
+      <!-- Variantes simuladas -->
+      <div class="logo-variant logo-variant-cream">
+        <div style="font-family:var(--font-display);font-size:42px;letter-spacing:0.12em;color:var(--black);line-height:1;">STREET CULTO</div>
+        <div style="font-family:var(--font-serif);font-size:9px;letter-spacing:0.3em;color:var(--smoke);text-transform:uppercase;">Perfumería Urbana</div>
+        <div class="logo-caption" style="color:var(--smoke);">Versión invertida — fondo claro</div>
+      </div>
+      <div class="logo-variant logo-variant-crimson">
+        <div style="font-family:var(--font-display);font-size:42px;letter-spacing:0.12em;color:var(--cream);line-height:1;">STREET CULTO</div>
+        <div style="font-family:var(--font-serif);font-size:9px;letter-spacing:0.3em;color:rgba(255,255,255,0.5);text-transform:uppercase;">Perfumería Urbana</div>
+        <div class="logo-caption" style="color:rgba(255,255,255,0.4);">Versión carmesí — uso editorial</div>
+      </div>
+    </div>
+
+    <!-- Anatomía -->
+    <div class="anatomy-box">
+      <div class="anatomy-img-wrap">
+        <img src="/mnt/user-data/uploads/Gemini_Generated_Image_o8xlkko8xlkko8xl_copy.png" alt="Anatomía del Logo">
+      </div>
+      <div class="anatomy-callouts">
+        <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Anatomía del Logo</div>
+        <div class="callout">
+          <div class="callout-num">01</div>
+          <div class="callout-body">
+            <div class="callout-title">Wordmark + Doble Lectura</div>
+            <div class="callout-desc">STREE·T·CULTO. La daga es simultáneamente la letra T y el símbolo central. Tipografía condensada distressed, toda en mayúsculas.</div>
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-num">02</div>
+          <div class="callout-body">
+            <div class="callout-title">La Daga</div>
+            <div class="callout-desc">Símbolo de fuerza y determinación. El mango forma la T. La hoja desciende hacia el ojo — intención, penetración, visión.</div>
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-num">03</div>
+          <div class="callout-body">
+            <div class="callout-title">Ojo en Triángulo Invertido</div>
+            <div class="callout-desc">Referencia a sociedad secreta, culto, iniciados. El triángulo apunta hacia abajo: poder underground, antielitismo.</div>
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-num">04</div>
+          <div class="callout-body">
+            <div class="callout-title">Gota de Sangre</div>
+            <div class="callout-desc">El carmesí que gotea. Intensidad, pasión, lo visceral. Conecta con el aroma — algo que se siente en la piel.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reglas de uso -->
+    <div class="do-dont" style="margin-top:16px;">
+      <div class="do-box">
+        <div class="do-title">✓ Uso Correcto</div>
+        <ul class="rule-list">
+          <li>→ Logo completo sobre negro</li>
+          <li>→ Versión crema sobre fondo oscuro</li>
+          <li>→ Escala proporcional siempre</li>
+          <li>→ Espacio de respiro = altura de la "S"</li>
+          <li>→ Archivo vectorial para impresión</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <div class="dont-title">✗ Uso Incorrecto</div>
+        <ul class="rule-list">
+          <li>→ No rotar ni voltear</li>
+          <li>→ No cambiar colores individualmente</li>
+          <li>→ No agregar sombras ni brillos</li>
+          <li>→ No estirar ni comprimir</li>
+          <li>→ No usar sobre fondos coloridos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 LOGO SIMPLIFICADO -->
+  <section>
+    <div class="section-label">03 — Logo Simplificado / Ícono</div>
+    <h2>VERSIÓN ÍCONO</h2>
+    <p class="lead">Para usos pequeños: favicon, perfil de redes, etiqueta de frasco, bordado, sello. El ícono extrae el elemento más reconocible del logo principal.</p>
+    <br><br>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+      <!-- Simulaciones del ícono SC -->
+      <div style="background:var(--black);border:1px solid var(--ash);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="width:80px;height:80px;border:2px solid var(--gold);border-radius:2px;display:flex;align-items:center;justify-content:center;position:relative;">
+          <div style="font-family:var(--font-display);font-size:32px;letter-spacing:0.05em;color:var(--cream);">SC</div>
+          <div style="position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid var(--crimson);"></div>
+        </div>
+        <div class="logo-caption">Opción A · SC + triángulo</div>
+      </div>
+
+      <div style="background:var(--black);border:1px solid var(--ash);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;">
+          <div style="font-family:var(--font-display);font-size:36px;letter-spacing:0.05em;color:var(--cream);line-height:1;">⚔</div>
+          <div style="font-family:var(--font-display);font-size:11px;letter-spacing:0.2em;color:var(--gold);">SC</div>
+        </div>
+        <div class="logo-caption">Opción B · Daga + SC</div>
+      </div>
+
+      <div style="background:var(--black);border:1px solid var(--ash);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+          <div style="width:60px;height:60px;border:0;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 100%, 0% 0%, 100% 0%);background:var(--crimson);position:relative;">
+            <div style="font-family:var(--font-display);font-size:20px;color:var(--cream);margin-top:-8px;">SC</div>
+          </div>
+        </div>
+        <div class="logo-caption">Opción C · Triángulo SC</div>
+      </div>
+
+      <div style="background:var(--black);border:1px solid var(--ash);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="width:80px;height:80px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column;">
+          <div style="font-family:var(--font-display);font-size:28px;letter-spacing:0.05em;color:var(--cream);">SC</div>
+          <div style="width:40px;height:1px;background:var(--gold);opacity:0.5;"></div>
+        </div>
+        <div class="logo-caption">Opción D · Círculo SC</div>
+      </div>
+    </div>
+
+    <!-- Tamaños de uso -->
+    <div class="sizes-row">
+      <div class="size-item">
+        <div class="size-box" style="width:128px;height:128px;font-size:52px;">SC</div>
+        <div class="size-label">128×128px<br>App / PWA</div>
+      </div>
+      <div class="size-item">
+        <div class="size-box" style="width:64px;height:64px;font-size:26px;">SC</div>
+        <div class="size-label">64×64px<br>Redes sociales</div>
+      </div>
+      <div class="size-item">
+        <div class="size-box" style="width:32px;height:32px;font-size:13px;">SC</div>
+        <div class="size-label">32×32px<br>Favicon</div>
+      </div>
+      <div class="size-item">
+        <div class="size-box" style="width:16px;height:16px;font-size:7px;">SC</div>
+        <div class="size-label">16×16px<br>Tab browser</div>
+      </div>
+      <div style="flex:1;padding-left:32px;border-left:1px solid var(--ash);">
+        <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Regla de Uso</div>
+        <div style="font-size:11px;color:var(--fog);line-height:2;">
+          → Usar logo completo en tamaños mayores a 200px<br>
+          → Usar ícono SC en tamaños de 200px hacia abajo<br>
+          → El ícono debe ser reconocible a 16×16px<br>
+          → Vectorizar antes de reducir al mínimo
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPTS -->
+    <div style="margin-top:32px;">
+      <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Prompts para generar el ícono en IA</div>
+
+      <div style="margin-bottom:12px;padding:24px;background:var(--obsidian);border:1px solid var(--ash);border-radius:2px;">
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--crimson);text-transform:uppercase;margin-bottom:10px;">🟠 Midjourney — Recomendado</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--bone);line-height:2;background:var(--black);padding:16px;border-radius:2px;">
+          Minimalist icon logo for underground perfumery brand "SC". Single bold symbol: a dagger piercing downward through an inverted triangle with an eye inside. Distressed screen-print texture. Pure black background, off-white bone color icon with blood crimson accent. No text, icon only. Works at 32x32px. Flat vector style, 2 colors max. Dark cult aesthetic. --style raw --ar 1:1 --v 6 --no gradients, glow, 3d, shadows
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;padding:24px;background:var(--obsidian);border:1px solid var(--ash);border-radius:2px;">
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--fog);text-transform:uppercase;margin-bottom:10px;">🟣 Ideogram — Si quieres la "SC" integrada</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--bone);line-height:2;background:var(--black);padding:16px;border-radius:2px;">
+          Icon logo: bold letters "SC" in heavy distressed condensed font integrated inside an inverted triangle. Small dagger element piercing through. Minimal, flat, screen-print style. Pure black background, bone white and dark red only. Underground cult perfumery brand. Works as favicon at 32px. No gradients, 2 colors max.
+        </div>
+      </div>
+
+      <div style="padding:24px;background:var(--obsidian);border:1px solid var(--ash);border-radius:2px;">
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--fog);text-transform:uppercase;margin-bottom:10px;">🔵 DALL-E 3 / ChatGPT</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--bone);line-height:2;background:var(--black);padding:16px;border-radius:2px;">
+          Create a minimal icon for an underground perfume brand. The icon is a small dagger pointing downward through an inverted triangle that contains a stylized eye. No text. Style: flat vector, screen-print, 2 colors only — off-white on pure black with a dark crimson accent. Must be legible at very small sizes (favicon). Gritty distressed texture. No gradients, no shine, no 3D effects.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COLORES -->
+  <section>
+    <div class="section-label">04 — Paleta de Colores</div>
+    <h2>COLORES</h2>
+    <p class="lead">Extraída directamente del logo oficial. El negro es el silencio, el hueso es la voz, el carmesí es la sangre.</p>
+    <br><br>
+
+    <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fog);margin-bottom:12px;">Primarios — Extraídos del Logo</div>
+    <div class="color-grid" style="margin-bottom:24px;">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#080808;"></div>
+        <div class="color-info">
+          <div class="color-name">Black</div>
+          <div class="color-hex">#080808</div>
+          <div class="color-rgb">RGB 8, 8, 8</div>
+          <div class="color-use">Fondo principal, base de identidad</div>
+          <span class="color-tag tag-p">Principal</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#E8E0D0;"></div>
+        <div class="color-info">
+          <div class="color-name">Bone</div>
+          <div class="color-hex">#E8E0D0</div>
+          <div class="color-rgb">RGB 232, 224, 208</div>
+          <div class="color-use">Texto principal, logo sobre negro</div>
+          <span class="color-tag tag-p">Principal</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#8B1A1A;"></div>
+        <div class="color-info">
+          <div class="color-name">Crimson</div>
+          <div class="color-hex">#8B1A1A</div>
+          <div class="color-rgb">RGB 139, 26, 26</div>
+          <div class="color-use">Acento, énfasis, triángulo del logo</div>
+          <span class="color-tag tag-s">Acento</span>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#C8A96E;"></div>
+        <div class="color-info">
+          <div class="color-name">Gold</div>
+          <div class="color-hex">#C8A96E</div>
+          <div class="color-rgb">RGB 200, 169, 110</div>
+          <div class="color-use">CTA, detalles UI, links activos</div>
+          <span class="color-tag tag-s">CTA</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fog);margin-bottom:12px;">Neutros de Soporte</div>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#111111;"></div>
+        <div class="color-info"><div class="color-name">Obsidian</div><div class="color-hex">#111111</div><div class="color-use">Cards, superficies secundarias</div><span class="color-tag tag-n">Neutro</span></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1E1E1E;"></div>
+        <div class="color-info"><div class="color-name">Charcoal</div><div class="color-hex">#1E1E1E</div><div class="color-use">Inputs, hover states</div><span class="color-tag tag-n">Neutro</span></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2D2D2D;"></div>
+        <div class="color-info"><div class="color-name">Ash</div><div class="color-hex">#2D2D2D</div><div class="color-use">Bordes, divisores</div><span class="color-tag tag-n">Neutro</span></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#7A7A7A;"></div>
+        <div class="color-info"><div class="color-name">Fog</div><div class="color-hex">#7A7A7A</div><div class="color-use">Texto secundario, placeholders</div><span class="color-tag tag-n">Neutro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TIPOGRAFÍA -->
+  <section>
+    <div class="section-label">05 — Tipografía</div>
+    <h2>TIPOGRAFÍAS</h2>
+    <p class="lead">Tres familias, tres roles. Display impone, Serif seduce, Mono informa.</p>
+    <br><br>
+
+    <div class="type-card">
+      <div><div class="t-display">STREET CULTO</div><div style="margin-top:8px;font-size:11px;color:var(--smoke);">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div></div>
+      <div class="type-meta"><strong>Bebas Neue</strong><br>Rol: Display · Títulos<br>Peso: Regular 400<br>Uso: H1, Hero, Logotipo<br>Tracking: 0.05–0.15em<br><br>Google Fonts (gratis)</div>
+    </div>
+
+    <div class="type-card">
+      <div><div class="t-serif">El aroma que te define.</div><div style="margin-top:8px;font-family:var(--font-serif);font-size:13px;color:var(--fog);font-style:italic;">Para los momentos que merecen elegancia y peso.</div></div>
+      <div class="type-meta"><strong>Playfair Display</strong><br>Rol: Serif · Editorial<br>Peso: 400, 700, Itálica<br>Uso: Subtítulos, descripciones<br>Estilo: Normal e Itálica<br><br>Google Fonts (gratis)</div>
+    </div>
+
+    <div class="type-card">
+      <div><div class="t-mono">SKU-001 · $950 MXN<br>50ML — AÑADIR AL CARRITO</div></div>
+      <div class="type-meta"><strong>Space Mono</strong><br>Rol: Mono · UI funcional<br>Peso: 400, 700<br>Uso: Precios, SKUs, botones<br>Tracking: 0.1–0.3em<br><br>Google Fonts (gratis)</div>
+    </div>
+  </section>
+
+  <!-- 06 ESPACIADO -->
+  <section>
+    <div class="section-label">06 — Espaciado</div>
+    <h2>ESPACIADO</h2>
+    <p class="lead">Sistema de 8 puntos. Cada valor es múltiplo de 4px.</p>
+    <br><br>
+    <div class="space-row"><div class="space-bar-wrap"><div class="space-bar" style="width:4px;"></div></div><div class="space-info"><span>--sc-space-xs · 4px</span><span>Micro gaps, icon padding</span></div></div>
+    <div class="space-row"><div class="space-bar-wrap"><div class="space-bar" style="width:8px;"></div></div><div class="space-info"><span>--sc-space-sm · 8px</span><span>Entre elementos inline</span></div></div>
+    <div class="space-row"><div class="space-bar-wrap"><div class="space-bar" style="width:16px;"></div></div><div class="space-info"><span>--sc-space-md · 16px</span><span>Padding de cards, gap base</span></div></div>
+    <div class="space-row"><div class="space-bar-wrap"><div class="space-bar" style="width:32px;"></div></div><div class="space-info"><span>--sc-space-lg · 32px</span><span>Secciones internas, padding</span></div></div>
+    <div class="space-row"><div class="space-bar-wrap"><div class="space-bar" style="width:64px;"></div></div><div class="space-info"><span>--sc-space-xl · 64px</span><span>Entre secciones grandes</span></div></div>
+    <div class="space-row"><div class="space-bar-wrap"><div class="space-bar" style="width:128px;"></div></div><div class="space-info"><span>--sc-space-2xl · 128px</span><span>Hero padding, separación máxima</span></div></div>
+  </section>
+
+  <!-- 07 COMPONENTES -->
+  <section>
+    <div class="section-label">07 — Componentes UI</div>
+    <h2>COMPONENTES</h2>
+    <p class="lead">Biblioteca base para el programador. Consistencia en cada interacción.</p>
+    <br><br>
+
+    <div class="comp-row">
+      <div class="comp-label">Botones</div>
+      <div class="items-row">
+        <button class="btn btn-primary">Comprar Ahora</button>
+        <button class="btn btn-outline">Ver Colección</button>
+        <button class="btn btn-ghost">Más Info</button>
+        <button class="btn btn-danger">Ed. Limitada</button>
+      </div>
+    </div>
+
+    <div class="comp-row">
+      <div class="comp-label">Badges</div>
+      <div class="items-row">
+        <span class="badge badge-gold">Nuevo</span>
+        <span class="badge badge-solid">Más Vendido</span>
+        <span class="badge badge-red">Ed. Limitada</span>
+        <span class="badge badge-smoke">Agotado</span>
+      </div>
+    </div>
+
+    <div class="comp-row">
+      <div class="comp-label">Inputs</div>
+      <div class="items-row">
+        <input class="input-demo" type="text" placeholder="Buscar fragancia...">
+        <input class="input-demo" type="email" placeholder="tu@email.com">
+      </div>
+    </div>
+
+    <div class="comp-row">
+      <div class="comp-label">Card Producto</div>
+      <div class="items-row">
+        <div class="card-demo">
+          <div class="card-img">SC</div>
+          <div class="card-body">
+            <div class="card-title">Noir Ritual</div>
+            <div class="card-price">$950 MXN · 50ml</div>
+            <div style="margin-top:8px;"><span class="badge badge-gold" style="font-size:8px;">Nuevo</span></div>
+          </div>
+        </div>
+        <div class="card-demo">
+          <div class="card-img" style="opacity:0.45;">SC</div>
+          <div class="card-body">
+            <div class="card-title">Asphalt Oud</div>
+            <div class="card-price">$1,200 MXN · 100ml</div>
+            <div style="margin-top:8px;"><span class="badge badge-red" style="font-size:8px;">Últ. unidades</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-row">
+      <div class="comp-label">Divisores</div>
+      <div style="display:flex;flex-direction:column;gap:20px;padding:8px 0;">
+        <hr style="border:none;border-top:1px solid var(--gold);opacity:0.35;">
+        <hr style="border:none;border-top:1px solid var(--ash);">
+        <div class="divider-ornament">✦ STREET CULTO ✦</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 IMÁGENES -->
+  <section>
+    <div class="section-label">08 — Fotografía e Imágenes</div>
+    <h2>ESTILO VISUAL</h2>
+    <p class="lead">Noir urbano. Alto contraste, sombras dramáticas, texturas de asfalto. Cada imagen debe sentirse como una escena de película.</p>
+    <br><br>
+
+    <div class="imagery-grid">
+      <div class="imagery-card">
+        <div class="imagery-swatch img-1">🖤</div>
+        <div class="imagery-info">
+          <div class="imagery-title">Producto · Fondo Oscuro</div>
+          <div class="imagery-desc">Frascos sobre negro con luz rasante. Reflejos dorados. Minimalismo dramático.</div>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-swatch img-2">🌆</div>
+        <div class="imagery-info">
+          <div class="imagery-title">Editorial · Urbano</div>
+          <div class="imagery-desc">Calles de noche, concreto, neón difuso. Personas reales en ambientes auténticos.</div>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-swatch img-3">✦</div>
+        <div class="imagery-info">
+          <div class="imagery-title">Detalle · Textura</div>
+          <div class="imagery-desc">Close-ups de vidrio, metal, madera oscura. Ingredientes en claroscuro dramático.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div class="do-box">
+        <div class="do-title">✓ Hacer</div>
+        <ul class="rule-list">
+          <li>→ Alto contraste, sombras definidas</li>
+          <li>→ Paleta cálida oscura o monocromática</li>
+          <li>→ Composición asimétrica, dramática</li>
+          <li>→ Luz artificial urbana (neón, faros)</li>
+          <li>→ Texturas: concreto, metal, vidrio</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <div class="dont-title">✗ Evitar</div>
+        <ul class="rule-list">
+          <li>→ Fondos blancos o muy iluminados</li>
+          <li>→ Estética clínica o farmacéutica</li>
+          <li>→ Colores pasteles o brillantes</li>
+          <li>→ Composiciones simétricas estáticas</li>
+          <li>→ Stock photos genéricos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 VOZ -->
+  <section>
+    <div class="section-label">09 — Voz y Tono</div>
+    <h2>COMUNICACIÓN</h2>
+    <p class="lead">Street Culto no convence, declara. No vende, invita a pertenecer.</p>
+    <br><br>
+    <div class="voice-grid">
+      <div class="voice-card voice-yes">
+        <div class="voice-title">NUESTRA VOZ</div>
+        <ul class="voice-list">
+          <li>Directa, sin rodeos ni excesos</li>
+          <li>Misteriosa, evocadora, sensorial</li>
+          <li>Confiada sin ser arrogante</li>
+          <li>Urbana con carácter y profundidad</li>
+          <li>Frases cortas con peso propio</li>
+        </ul>
+        <div class="voice-example">"Esto no es perfume.<br>Es tu firma en el asfalto."</div>
+      </div>
+      <div class="voice-card voice-no">
+        <div class="voice-title">EVITAR</div>
+        <ul class="voice-list">
+          <li>Lenguaje genérico de marketing</li>
+          <li>Exclamaciones vacías (¡¡Increíble!!)</li>
+          <li>Frases de catálogo farmacéutico</li>
+          <li>Superlativos sin sustancia</li>
+          <li>Tono corporativo o distante</li>
+        </ul>
+        <div class="voice-example" style="border-color:var(--crimson);opacity:0.5;text-decoration:line-through;">"¡El mejor perfume del mercado con ingredientes de alta calidad para toda la familia!"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 CSS TOKENS -->
+  <section>
+    <div class="section-label">10 — CSS Tokens para Desarrollo</div>
+    <h2>CSS VARIABLES</h2>
+    <p class="lead">Copiar directamente en el archivo de estilos global del proyecto.</p>
+    <br><br>
+    <div class="code-block">
+<pre>
+<span class="cmt">/* ═══════════════════════════════════════════
+   STREET CULTO — Design Tokens v2.0
+   Paleta extraída del logo oficial
+═══════════════════════════════════════════ */</span>
+
+<span class="kw">@import url</span>(<span class="val">'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap'</span>);
+
+<span class="kw">:root</span> {
+
+  <span class="cmt">/* COLORES — Del Logo Oficial */</span>
+  <span class="kw">--sc-black</span>:       <span class="val">#080808</span>;   <span class="cmt">/* Fondo principal */</span>
+  <span class="kw">--sc-obsidian</span>:    <span class="val">#111111</span>;   <span class="cmt">/* Cards, superficies */</span>
+  <span class="kw">--sc-charcoal</span>:    <span class="val">#1E1E1E</span>;   <span class="cmt">/* Inputs, hover */</span>
+  <span class="kw">--sc-ash</span>:         <span class="val">#2D2D2D</span>;   <span class="cmt">/* Bordes, divisores */</span>
+  <span class="kw">--sc-smoke</span>:       <span class="val">#4A4A4A</span>;   <span class="cmt">/* Deshabilitado */</span>
+  <span class="kw">--sc-fog</span>:         <span class="val">#7A7A7A</span>;   <span class="cmt">/* Texto secundario */</span>
+  <span class="kw">--sc-bone</span>:        <span class="val">#E8E0D0</span>;   <span class="cmt">/* Texto principal (del logo) */</span>
+  <span class="kw">--sc-white</span>:       <span class="val">#FAFAF8</span>;   <span class="cmt">/* Blanco puro */</span>
+
+  <span class="cmt">/* ACENTOS */</span>
+  <span class="kw">--sc-gold</span>:        <span class="val">#C8A96E</span>;   <span class="cmt">/* CTA, links activos, UI */</span>
+  <span class="kw">--sc-gold-hover</span>:  <span class="val">#E4C98A</span>;   <span class="cmt">/* Hover del gold */</span>
+  <span class="kw">--sc-crimson</span>:     <span class="val">#8B1A1A</span>;   <span class="cmt">/* Acento secundario (del logo) */</span>
+  <span class="kw">--sc-blood</span>:       <span class="val">#6B0F0F</span>;   <span class="cmt">/* Hover del crimson */</span>
+
+  <span class="cmt">/* TIPOGRAFÍAS */</span>
+  <span class="kw">--sc-font-display</span>: <span class="val">'Bebas Neue'</span>, sans-serif;     <span class="cmt">/* H1, Hero, Logo */</span>
+  <span class="kw">--sc-font-serif</span>:   <span class="val">'Playfair Display'</span>, serif;    <span class="cmt">/* Body editorial */</span>
+  <span class="kw">--sc-font-mono</span>:    <span class="val">'Space Mono'</span>, monospace;      <span class="cmt">/* UI, precios, botones */</span>
+
+  <span class="cmt">/* ESCALA TIPOGRÁFICA */</span>
+  <span class="kw">--sc-text-h1</span>:     <span class="val">64px</span>;
+  <span class="kw">--sc-text-h2</span>:     <span class="val">48px</span>;
+  <span class="kw">--sc-text-h3</span>:     <span class="val">36px</span>;
+  <span class="kw">--sc-text-h4</span>:     <span class="val">24px</span>;
+  <span class="kw">--sc-text-body-l</span>: <span class="val">18px</span>;
+  <span class="kw">--sc-text-body</span>:   <span class="val">14px</span>;
+  <span class="kw">--sc-text-ui</span>:     <span class="val">12px</span>;
+  <span class="kw">--sc-text-label</span>:  <span class="val">10px</span>;
+
+  <span class="cmt">/* ESPACIADO — Sistema de 8pts */</span>
+  <span class="kw">--sc-space-xs</span>:    <span class="val">4px</span>;
+  <span class="kw">--sc-space-sm</span>:    <span class="val">8px</span>;
+  <span class="kw">--sc-space-md</span>:    <span class="val">16px</span>;
+  <span class="kw">--sc-space-lg</span>:    <span class="val">32px</span>;
+  <span class="kw">--sc-space-xl</span>:    <span class="val">64px</span>;
+  <span class="kw">--sc-space-2xl</span>:   <span class="val">128px</span>;
+
+  <span class="cmt">/* BORDER RADIUS */</span>
+  <span class="kw">--sc-radius-sm</span>:   <span class="val">2px</span>;   <span class="cmt">/* Casi cuadrado, raw */</span>
+  <span class="kw">--sc-radius-md</span>:   <span class="val">4px</span>;
+  <span class="kw">--sc-radius-full</span>: <span class="val">999px</span>;
+
+}
+</pre>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="guide-footer">
+    <div class="guide-footer-brand">STREET CULTO</div>
+    <div class="guide-footer-meta">
+      Brand Style Guide · v2.0<br>
+      Con logo oficial incorporado<br>
+      © 2025 Street Culto — Confidencial
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
